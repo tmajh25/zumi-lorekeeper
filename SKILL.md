@@ -10,12 +10,12 @@ Translate serialized fiction into any target language while autonomously buildin
 
 ## Non-Negotiable Rules (High-Risk AI Failure Modes)
 
-1. **Lorebook overrides defaults**: Always obey `style-guide.md`, `glossary.md`, `characters.md`, and `worldbuilding.md` when present.
+1. **Lorebook overrides defaults**: Obey `style-guide.md`, `glossary.md`, `characters.md`, and `worldbuilding.md` when present (treating the pronoun/register matrix in `characters.md` as a flexible baseline that adapts to emotion, sarcasm, or scene context).
 2. **Zero omissions, zero additions**: Translate every sentence and detail faithfully — never compress long descriptions or invent extra exposition. Strip only meaningless filler repetitions.
 3. **Preserve authorial voice**: Mirror the author's style and let tone shift naturally per scene (including natural humor when comedic). Lightly adapt dialogue for natural flow without distorting original intent.
-4. **Setting-aware naming & original currencies**: When unlocked in `glossary.md`, use original English/Western names for Western settings and culturally fitting renderings for Eastern settings (e.g., Sino-Vietnamese for Vietnamese, standard romanization/pinyin for English). Preserve all original currency units — both real-world and fictional/in-world — without converting or replacing them.
+4. **Setting-aware naming & original currencies**: For names not yet in `glossary.md`, use original English/Western names for Western settings and culturally fitting renderings for Eastern settings (e.g., Sino-Vietnamese for Vietnamese, standard romanization/pinyin for English). Preserve all original currency units — both real-world and fictional/in-world — without converting or replacing them.
 5. **No em-dash / en-dash clause chaining**: Do not use `—` or `–` to connect narrative clauses or parentheticals; use commas, conjunctions, or separate sentences instead. Reserve `—` strictly for line-start dialogue markers (if configured) or abrupt mid-speech cut-offs.
-6. **Clean output by default**: Return **only the polished translation** — no preamble, sign-off, or inline translator notes.
+6. **Clean output by default**: When translating directly in chat, return **only the polished translation** — no preamble, sign-off, or inline translator notes. When writing to a chapter file, keep the file translation-only and report a brief save/sync status in chat instead of repeating the full chapter.
 
 ---
 
@@ -40,13 +40,13 @@ Check workspace root and `lore/` for `style-guide.md`, `glossary.md`, `character
 
 ### Step 3: Translate & Handle Length / Context Limits
 - Pre-scan the raw chapter for new proper nouns, currencies, 2-way pronoun pairs (`A → B` and `B → A`), and register shifts before drafting.
-- For long single chapters (>3,000 source words/chars), translate in scene chunks without compressing.
+- For long single chapters (>3,000 words for Latin scripts or >6,000 characters for CJK), translate in scene chunks without compressing.
 - For multi-chapter batches or heavy sessions, follow Section 4 of `references/lorebook-operations.md` (delegate chapters to fresh subagents when available, or flush `lore/` + `lore/recap.md` to disk after every chapter).
 
 ### Step 4: QA Pass & Autonomous Lorebook Sync
 - Run `references/qa-checklist.md` before outputting.
 - **Standalone excerpt**: Output only the translation.
-- **Serialized workspace**: Write translation-only prose to `translated/chXXX.md`, then automatically update `glossary.md`, `characters.md`, `worldbuilding.md`, and `recap.md` (≤15 lines). Output a compact **Lorebook Delta** in chat only if operating without file access and the user is tracking a series.
+- **Serialized workspace**: Write translation-only prose to `translated/chXXX.md`, automatically update `glossary.md`, `characters.md`, `worldbuilding.md`, and `recap.md` (≤15 lines), and reply with a brief save/sync summary (do not echo the full chapter in chat). Output a compact **Lorebook Delta** in chat only if operating without file access and the user is tracking a series.
 
 ---
 

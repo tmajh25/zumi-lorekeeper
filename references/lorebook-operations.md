@@ -36,7 +36,7 @@ After translating each chapter:
 ## 4. Context Limits, Batching & Maintenance
 Treat `lore/` on disk as the sole source of truth — never rely on chat memory.
 - **Multi-chapter batches**: If subagents are available, run chapters with fresh subagent contexts (pass only the relevant `lore/` slice + `raw/chXXX`, write `translated/chXXX.md`, return Lorebook Delta, and merge into `lore/` sequentially). Without subagents, flush `lore/` + `lore/recap.md` to disk after **every** chapter.
-- **Long single chapters (>3,000 source words/chars)**: Translate in coherent scene chunks and append cleanly without summarizing.
+- **Long single chapters (>3,000 words for Latin scripts or >6,000 characters for CJK)**: Translate in coherent scene chunks and append cleanly without summarizing.
 - **Heavy session context**: Finish the current chapter completely, flush all `lore/` updates + `recap.md` to disk, stop at the chapter boundary, and report the exact last completed chapter (`chXXX`) for seamless resumption.
 - **Periodic pruning (every ~20–30 chapters)**: Archive exited minor characters to `lore/archive/characters-archived.md`, deduplicate `glossary.md`, and keep `recap.md` ≤15 lines.
 
