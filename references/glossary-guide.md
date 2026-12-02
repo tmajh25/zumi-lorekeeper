@@ -13,7 +13,7 @@ Record only entities that must stay locked across chapters:
 1. **Setting & target language** (unless `style-guide.md` overrides):
    - **Western / Sci-Fi settings**: Use original English/Western names (*Arthur, Elysium, Guild*), even if raw text is in Chinese, katakana, or Hangul.
    - **Eastern / Xianxia / Wuxia / Murim settings**: Use culturally fitting renderings for the target language (e.g., Sino-Vietnamese for Vietnamese; standard pinyin/romanization for English).
-2. **Strictly one canonical term**: Never split a term into two variants across chapters. Log in-story nicknames or alternate names in **Aliases / Variants** instead of creating duplicate rows.
+2. **Strictly one canonical term**: Never split a term into two variants across chapters. Log in-story nicknames or alternate names in **Aliases / Variants** instead of creating duplicate rows. For multi-world series, tag world-specific terms in **Usage Note** (e.g., `[World 1]` vs. `[Global]`) so terms from different worlds do not collide.
 3. **Never convert currencies**: Lock the exact unit name in `glossary.md` and preserve it verbatim.
 4. **Deliberate revisions only**: If an already-published canonical term must change, log it in the Change Log and run Consistency Audit Mode on prior chapters.
 

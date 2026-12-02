@@ -4,6 +4,7 @@
 
 - **Last Completed Chapter**: Ch. [XXX]
 - **Current Arc**: [Arc name / focus]
+- **Active World** *(multi-world series only)*: [e.g., `lore/worlds/world-01-western-fantasy.md` — omit for single-world novels]
 - **Active Scene State**: [Current location, in-story time, characters present]
 - **Recent Plot Summary (3–5 bullets)**:
   - [Beat 1]
