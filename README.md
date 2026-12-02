@@ -1,0 +1,163 @@
+# Zumi Lorekeeper — Novel Translation & Lorebook Management Skill
+
+[English](#english) | [Tiếng Việt](#tiếng-việt)
+
+---
+
+## English
+
+An Agent Skill for translating serialized novels into **any target language** naturally while **autonomously building, maintaining, and enforcing a series Lorebook** (Glossary, Character Profiles & 2-Way Pronoun Matrix, Worldbuilding, Style Guide, and Rolling Recap) across hundreds of chapters.
+
+### Key Features
+
+- **5-File Autonomous Lorebook System**:
+  - `style-guide.md`: Locks target language, tone, POV, and dialogue formatting per series.
+  - `glossary.md`: Standardizes proper nouns (setting-aware: Western → English/Western names, Eastern → culturally fitting renderings), skills, items, and preserves original currency units (both real-world and fictional).
+  - `characters.md`: Tracks distinct character voices and a 2-way pronoun/register matrix (`A → B` and `B → A`) with chapter milestones for relationship shifts.
+  - `worldbuilding.md`: Records geography, factions, power tiers, economy, and confirmed timeline.
+  - `recap.md`: Rolling ≤15-line checkpoint auto-updated after every chapter for seamless session handoff.
+- **Autonomous Context & Overflow Protection**:
+  - **Selective loading**: Reads `style-guide.md` + `recap.md`, scans the raw chapter, and searches/greps large lore files for only the entities appearing in that chapter.
+  - **Auto-sync & checkpointing**: Updates `lore/` after every chapter, archives exited minor characters into `lore/archive/`, and delegates multi-chapter batches to fresh subagents (when supported) to prevent context degradation.
+- **Clean Literary Translation**: Faithful to authorial style and meaning without adding or dropping details, adapts humor naturally when scenes call for it, removes meaningless filler repetitions, avoids AI em-dash/en-dash (`—`/`–`) clause chaining, and returns clean translation output by default.
+- **Extra Modes**:
+  - **Lorebook Extraction Mode**: Extract or update Lorebook files from raw chapters without translating yet.
+  - **Edit / Proofread Mode**: Polish rough, MT, or QuickTranslator (QT) drafts against the Lorebook.
+  - **Consistency Audit Mode**: Audit translated chapters for name drift, term drift, currency errors, and pronoun breaks.
+
+### Skill Structure
+
+```text
+zumi-lorekeeper/
+├── SKILL.md                              # Core instructions & workflow for the Agent
+├── README.md                             # Bilingual documentation (EN / VI)
+├── references/
+│   ├── glossary-guide.md                 # Creating & normalizing Glossary entries
+│   ├── character-profile-guide.md        # Building character voice cards & 2-way pronoun matrices
+│   ├── worldbuilding-guide.md            # Structuring geography, factions, power tiers & timeline
+│   ├── lorebook-operations.md            # Autonomous loading, auto-sync, subagents & overflow handling
+│   └── qa-checklist.md                   # Final literary & consistency QA checklist
+└── assets/
+    ├── style-guide-template.md           # Series style guide template
+    ├── glossary-template.md              # Glossary & currency template
+    ├── character-profile-template.md     # Character profile & pronoun matrix template
+    ├── worldbuilding-template.md         # Worldbuilding template
+    └── recap-template.md                 # Rolling ≤15-line checkpoint template
+```
+
+### Installation
+
+This skill follows the open **Agent Skills** (`SKILL.md`) standard and works across Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, Windsurf, OpenCode, as well as web chat tools (Claude.ai, ChatGPT, Gemini).
+
+#### Option 1: Universal CLI (Recommended)
+```bash
+npx skills add tmajh25/zumi-lorekeeper
+```
+
+#### Option 2: Manual Install by Agent
+
+| Agent | Global Path | Workspace / Project Path |
+| :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+| **Claude Code** | `~/.claude/skills/zumi-lorekeeper` | `.claude/skills/zumi-lorekeeper` |
+| **OpenAI Codex** | `~/.codex/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+| **Cursor / Windsurf / Gemini CLI / OpenCode** | `~/.agents/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+
+Example (git clone):
+```bash
+# Replace <target-skills-dir> with the path from the table above
+git clone https://github.com/tmajh25/zumi-lorekeeper.git <target-skills-dir>
+```
+
+#### Option 3: Web Chat (Claude.ai Projects / ChatGPT Custom GPTs / Gemini Gems)
+1. Upload `SKILL.md` and `references/*.md` into your **Project Knowledge / Custom GPT Files / Gem Instructions**.
+2. Upload your series' `lore/` files (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`) into the same project so the model references them across chats.
+
+### How It Works Automatically
+
+Just place your raw chapters in `raw/` — the Agent initializes and maintains the workspace automatically:
+
+```text
+my-novel/
+├── lore/
+│   ├── style-guide.md
+│   ├── glossary.md
+│   ├── characters.md
+│   ├── worldbuilding.md
+│   ├── recap.md
+│   └── archive/
+├── raw/            # ch001.txt, ch002.txt...
+└── translated/     # ch001.md, ch002.md...
+```
+
+### Example Prompts
+
+- *"Initialize `lore/` for this novel (target language: English), scan `raw/ch001.txt` to populate initial entries, then translate it to `translated/ch001.md`."*
+- *"Continue translating `raw/ch002.txt` using `lore/` and sync any new terms or pronoun shifts."*
+- *"Audit `translated/ch001.md` through `translated/ch010.md` for consistency against `lore/`."*
+
+---
+
+## Tiếng Việt
+
+Agent Skill chuyên dụng để dịch tiểu thuyết dài kỳ sang **bất kỳ ngôn ngữ đích nào** (tiếng Việt, tiếng Anh, tiếng Nhật, tiếng Trung, tiếng Hàn...) một cách tự nhiên, đồng thời **tự động xây dựng, quản lý và vận hành hệ thống Lorebook** (Glossary, Hồ sơ nhân vật & Ma trận xưng hô 2 chiều, Thiết lập thế giới, Style Guide và Recap) xuyên suốt hàng trăm chương.
+
+### Tính năng chính
+
+- **Hệ thống Lorebook 5 file tự động**:
+  - `style-guide.md`: Khóa ngôn ngữ đích, văn phong, ngôi kể và định dạng thoại riêng cho từng bộ truyện.
+  - `glossary.md`: Chuẩn hóa tên riêng theo bối cảnh (phương Tây → tiếng Anh/gốc Tây, phương Đông → Hán-Việt hoặc chuẩn ngôn ngữ đích), kỹ năng, vật phẩm và giữ nguyên đơn vị tiền tệ gốc (cả tiền thật lẫn tiền hư cấu).
+  - `characters.md`: Lưu giọng nói đặc trưng từng nhân vật và bảng xưng hô 2 chiều (`A → B` và `B → A`) kèm mốc chương thay đổi quan hệ.
+  - `worldbuilding.md`: Ghi chép địa lý, thế lực, thứ bậc cảnh giới/sức mạnh, kinh tế và dòng thời gian đã xác nhận.
+  - `recap.md`: File checkpoint ≤15 dòng tự động cập nhật sau mỗi chương để tiếp tục ở phiên mới không mất mạch.
+- **Tự động quản lý ngữ cảnh & chống đầy context**:
+  - **Tự nạp chọn lọc**: Đọc `style-guide.md` + `recap.md`, quét chương gốc rồi chỉ tìm kiếm/trích đúng nhân vật, cặp xưng hô và thuật ngữ xuất hiện trong chương đó.
+  - **Tự đồng bộ & chia việc**: Tự cập nhật `lore/` sau mỗi chương, chuyển nhân vật arc cũ sang `lore/archive/`, và tự giao từng chương cho subagent có context sạch (nếu hệ thống hỗ trợ) khi dịch hàng loạt.
+- **Dịch văn học tự nhiên & sạch**: Giữ nguyên ý và phong cách tác giả, không thêm bớt thông tin, linh hoạt chất hài hước tùy hoàn cảnh, loại bỏ lặp từ vô nghĩa, hạn chế dùng em-dash/en-dash (`—`/`–`) nối câu và mặc định chỉ trả về bản dịch sạch.
+- **Chế độ bổ trợ**:
+  - **Lorebook Extraction Mode**: Quét chương gốc để trích xuất/cập nhật Lorebook trước khi dịch.
+  - **Edit / Proofread Mode**: Biên tập lại bản dịch thô, MT hoặc Convert (QT) chuẩn theo Lorebook.
+  - **Consistency Audit Mode**: Rà soát lỗi lệch tên riêng, lệch thuật ngữ, đổi sai tiền tệ và nhảy xưng hô trên các chương đã dịch.
+
+### Cài đặt
+
+Skill tuân theo chuẩn mở **Agent Skills** (`SKILL.md`), dùng được cho Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI, Windsurf, OpenCode cũng như bản web (Claude.ai, ChatGPT, Gemini).
+
+#### Cách 1: Cài nhanh đa nền tảng (Khuyên dùng)
+```bash
+npx skills add tmajh25/zumi-lorekeeper
+```
+
+#### Cách 2: Cài thủ công theo từng Agent
+
+| Agent | Thư mục Toàn cục (Global) | Thư mục Theo dự án (Workspace) |
+| :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+| **Claude Code** | `~/.claude/skills/zumi-lorekeeper` | `.claude/skills/zumi-lorekeeper` |
+| **OpenAI Codex** | `~/.codex/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+| **Cursor / Windsurf / Gemini CLI / OpenCode** | `~/.agents/skills/zumi-lorekeeper` | `.agents/skills/zumi-lorekeeper` |
+
+Ví dụ clone bằng git:
+```bash
+# Thay <target-skills-dir> bằng đường dẫn trong bảng trên
+git clone https://github.com/tmajh25/zumi-lorekeeper.git <target-skills-dir>
+```
+
+#### Cách 3: Dùng trên Web (Claude.ai Projects / ChatGPT Custom GPTs / Gemini Gems)
+1. Tải lên `SKILL.md` và các file trong `references/` vào **Project Knowledge / Custom GPT Files / Gem**.
+2. Tải thêm thư mục `lore/` của bộ truyện (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`) vào cùng Project để AI tự tra cứu xuyên suốt các cuộc trò chuyện.
+
+### Cách hoạt động tự động
+
+Bạn không cần tự cắt dán glossary hay nhắc lại cốt truyện cho AI. Chỉ cần đặt file chương gốc vào `raw/`, Agent sẽ tự khởi tạo và duy trì cấu trúc `lore/` (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`, `archive/`), tự đọc chọn lọc trước mỗi chương và tự cập nhật sau khi dịch xong.
+
+### Ví dụ sử dụng nhanh
+
+- *"Khởi tạo `lore/` cho bộ truyện này (dịch sang tiếng Việt), quét `raw/ch001.txt` để điền thông tin ban đầu rồi dịch ra `translated/ch001.md`."*
+- *"Đọc `lore/` rồi tiếp tục dịch `raw/ch002.txt` sang `translated/ch002.md` và cập nhật các mục mới vào Lorebook."*
+- *"Dịch đoạn này sang tiếng Anh giúp tôi."*
+- *"Kiểm tra nhất quán tên riêng, tiền tệ và xưng hô từ chương 1 đến chương 10 theo `lore/`."*
+
+## License
+
+MIT
