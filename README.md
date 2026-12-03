@@ -8,17 +8,19 @@
 
 An Agent Skill for translating serialized novels into **any target language** naturally while **autonomously building, maintaining, and enforcing a series Lorebook** (Glossary, Character Profiles & 2-Way Pronoun Matrix, Worldbuilding, Style Guide, and Rolling Recap) across hundreds of chapters.
 
+For translation, the agent uses the skill instructions and the chapter’s relevant lore. Templates are opened when creating files.
+
 ### Key Features
 
-- **5-File Autonomous Lorebook System**:
+- **Autonomous Lorebook System**:
   - `style-guide.md`: Locks target language, tone, POV, and dialogue formatting per series.
   - `glossary.md`: Standardizes proper nouns (setting-aware: Western → English/Western names, Eastern → culturally fitting renderings), skills, items, and preserves original currency units (both real-world and fictional).
-  - `characters.md`: Tracks distinct character voices and a 2-way pronoun/register matrix (`A → B` and `B → A`) with chapter milestones for relationship shifts.
+  - `characters/<slug>.md`: One file per character tracks their voice, relationships, and a 2-way pronoun/register matrix (`A → B` and `B → A`) with chapter milestones for relationship shifts.
   - `worldbuilding.md`: Records geography, factions, power tiers, economy, and confirmed timeline.
   - `recap.md`: Rolling ≤15-line checkpoint auto-updated after every chapter for seamless session handoff.
 - **Autonomous Context & Overflow Protection**:
-  - **Selective loading**: Reads `style-guide.md` + `recap.md`, scans the raw chapter, and searches/greps large lore files for only the entities appearing in that chapter.
-  - **Auto-sync & checkpointing**: Updates `lore/` after every chapter, archives exited minor characters into `lore/archive/`, and delegates multi-chapter batches to fresh subagents (when supported) to prevent context degradation.
+  - **Selective loading**: Loads the current style guide and recap at session start. Each chapter scan identifies missing lore to look up together. Verified entries are reused while current.
+  - **Lore updates & checkpointing**. Saves new lore from the raw chapter before drafting its translation, then advances `recap.md` after saving the translated chapter. Archives exited minor characters in `lore/archive/` and supports fresh subagents for multi-chapter batches.
 - **Clean Literary Translation**: Faithful to authorial style and meaning without adding or dropping details, adapts humor naturally when scenes call for it, removes meaningless filler repetitions, avoids AI em-dash/en-dash (`—`/`–`) clause chaining, and returns clean translation output by default.
 - **Extra Modes**:
   - **Lorebook Extraction Mode**: Extract or update Lorebook files from raw chapters without translating yet.
@@ -71,7 +73,7 @@ git clone https://github.com/tmajh25/zumi-lorekeeper.git <target-skills-dir>
 
 #### Option 3: Web Chat (Claude.ai Projects / ChatGPT Custom GPTs / Gemini Gems)
 1. Upload `SKILL.md` and `references/*.md` into your **Project Knowledge / Custom GPT Files / Gem Instructions**.
-2. Upload your series' `lore/` files (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`) into the same project so the model references them across chats.
+2. Upload your series' `lore/` files (`style-guide.md`, `glossary.md`, `characters/*.md`, `worldbuilding.md`, `recap.md`) into the same project so the model references them across chats.
 
 ### How It Works Automatically
 
@@ -82,7 +84,8 @@ my-novel/
 ├── lore/
 │   ├── style-guide.md
 │   ├── glossary.md
-│   ├── characters.md
+│   ├── characters/
+│   │   └── <slug>.md
 │   ├── worldbuilding.md
 │   ├── recap.md
 │   └── archive/
@@ -102,17 +105,19 @@ my-novel/
 
 Agent Skill chuyên dụng để dịch tiểu thuyết dài kỳ sang **bất kỳ ngôn ngữ đích nào** (tiếng Việt, tiếng Anh, tiếng Nhật, tiếng Trung, tiếng Hàn...) một cách tự nhiên, đồng thời **tự động xây dựng, quản lý và vận hành hệ thống Lorebook** (Glossary, Hồ sơ nhân vật & Ma trận xưng hô 2 chiều, Thiết lập thế giới, Style Guide và Recap) xuyên suốt hàng trăm chương.
 
+Khi dịch, agent dùng hướng dẫn của skill và phần lore liên quan đến chương. Template được mở khi tạo file.
+
 ### Tính năng chính
 
-- **Hệ thống Lorebook 5 file tự động**:
+- **Hệ thống Lorebook tự động**:
   - `style-guide.md`: Khóa ngôn ngữ đích, văn phong, ngôi kể và định dạng thoại riêng cho từng bộ truyện.
   - `glossary.md`: Chuẩn hóa tên riêng theo bối cảnh (phương Tây → tiếng Anh/gốc Tây, phương Đông → Hán-Việt hoặc chuẩn ngôn ngữ đích), kỹ năng, vật phẩm và giữ nguyên đơn vị tiền tệ gốc (cả tiền thật lẫn tiền hư cấu).
-  - `characters.md`: Lưu giọng nói đặc trưng từng nhân vật và bảng xưng hô 2 chiều (`A → B` và `B → A`) kèm mốc chương thay đổi quan hệ.
+  - `characters/<slug>.md`: Mỗi nhân vật có một file riêng lưu giọng nói, các mối quan hệ và bảng xưng hô 2 chiều (`A → B` và `B → A`) kèm mốc chương thay đổi quan hệ.
   - `worldbuilding.md`: Ghi chép địa lý, thế lực, thứ bậc cảnh giới/sức mạnh, kinh tế và dòng thời gian đã xác nhận.
   - `recap.md`: File checkpoint ≤15 dòng tự động cập nhật sau mỗi chương để tiếp tục ở phiên mới không mất mạch.
 - **Tự động quản lý ngữ cảnh & chống đầy context**:
-  - **Tự nạp chọn lọc**: Đọc `style-guide.md` + `recap.md`, quét chương gốc rồi chỉ tìm kiếm/trích đúng nhân vật, cặp xưng hô và thuật ngữ xuất hiện trong chương đó.
-  - **Tự đồng bộ & chia việc**: Tự cập nhật `lore/` sau mỗi chương, chuyển nhân vật arc cũ sang `lore/archive/`, và tự giao từng chương cho subagent có context sạch (nếu hệ thống hỗ trợ) khi dịch hàng loạt.
+  - **Tự nạp chọn lọc**: Đầu phiên, đọc style guide và recap hiện hành. Đầu mỗi chương, quét bản gốc rồi tra gộp những mục còn thiếu. Trong lúc dịch và soát, dùng lại mục đã tra nếu vẫn còn đúng với cảnh.
+  - **Tự cập nhật lore và lưu tiến độ**. Ghi lore mới từ chương gốc trước khi soạn bản dịch, rồi cập nhật `recap.md` sau khi lưu bản dịch. Chuyển nhân vật arc cũ sang `lore/archive/` và hỗ trợ giao từng chương cho subagent khi dịch hàng loạt.
 - **Dịch văn học tự nhiên & sạch**: Giữ nguyên ý và phong cách tác giả, không thêm bớt thông tin, linh hoạt chất hài hước tùy hoàn cảnh, loại bỏ lặp từ vô nghĩa, hạn chế dùng em-dash/en-dash (`—`/`–`) nối câu và mặc định chỉ trả về bản dịch sạch.
 - **Chế độ bổ trợ**:
   - **Lorebook Extraction Mode**: Quét chương gốc để trích xuất/cập nhật Lorebook trước khi dịch.
@@ -145,11 +150,11 @@ git clone https://github.com/tmajh25/zumi-lorekeeper.git <target-skills-dir>
 
 #### Cách 3: Dùng trên Web (Claude.ai Projects / ChatGPT Custom GPTs / Gemini Gems)
 1. Tải lên `SKILL.md` và các file trong `references/` vào **Project Knowledge / Custom GPT Files / Gem**.
-2. Tải thêm thư mục `lore/` của bộ truyện (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`) vào cùng Project để AI tự tra cứu xuyên suốt các cuộc trò chuyện.
+2. Tải thêm thư mục `lore/` của bộ truyện (`style-guide.md`, `glossary.md`, `characters/*.md`, `worldbuilding.md`, `recap.md`) vào cùng Project để AI tự tra cứu xuyên suốt các cuộc trò chuyện.
 
 ### Cách hoạt động tự động
 
-Bạn không cần tự cắt dán glossary hay nhắc lại cốt truyện cho AI. Chỉ cần đặt file chương gốc vào `raw/`, Agent sẽ tự khởi tạo và duy trì cấu trúc `lore/` (`style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, `recap.md`, `archive/`), tự đọc chọn lọc trước mỗi chương và tự cập nhật sau khi dịch xong.
+Chỉ cần đặt file chương gốc vào `raw/`. Agent sẽ khởi tạo `lore/` nếu cần, đọc các mục liên quan, rồi trích và ghi lore mới từ chương gốc trước khi bắt đầu dịch. Sau khi lưu chương đã dịch, Agent cập nhật `recap.md` để đánh dấu tiến độ.
 
 ### Ví dụ sử dụng nhanh
 

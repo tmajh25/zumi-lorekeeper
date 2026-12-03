@@ -1,26 +1,16 @@
-# Character Profile & Pronoun/Register Matrix Guide
+# Character profiles
 
-Use this guide when creating or updating `characters.md` so character voices and asymmetric relationships never drift across chapters.
+Keep one file per character at `lore/characters/<slug>.md`. Match existing names and aliases before creating a file. A minor character may need only a name, role or form of address. Record distinctive speech when it affects dialogue.
 
-## 1. Profile Card Schema (Recurring Characters: 2+ Chapters)
-Keep each card to ≤10 lines (put one-off NPCs in the Minor Characters table):
-- **Canonical Name & Original Name** (+ aliases/titles/hidden identities).
-- **Role & Affiliation**.
-- **Core Personality** (2–4 concrete traits).
-- **Speech Voice**: Cadence, politeness level, humor/bluntness, verbal tics.
-- **Current Arc Status**: 1-line state updated on major plot turns.
+## Relationships and forms of address
 
-## 2. Two-Way Pronoun & Register Matrix (Baseline Reference)
-Treat this matrix as a **default baseline, not a rigid lock**. Relationships are often asymmetric (`A → B` differs from `B → A`), so record both directions to prevent accidental drift — while staying free to shift pronouns/registers whenever a scene calls for it (anger, sarcasm, teasing, intimacy, disguise, or public vs. private settings):
+- In each profile, link the other character by canonical name and cite the source scene. Use relative paths to existing files. For pasted text, cite the chapter or scene label.
+- Record each character’s perspective. A shared tie can appear in both profiles. One-sided suspicion belongs in the profile of the character who feels it.
+- In A’s profile record how A addresses B. Add the reverse row in B’s file once the source supports it. An unanswered remark supplies only the speaker’s side.
+- Keep temporary emotion in the scene. For lasting changes, retain the previous baseline and record the new one with its chapter or scene. On rereading, merge into the existing milestone.
 
-| Speaker (A) | Listener (B) | Default Self-Reference | Default Addresses B As | Notes / Permanent Shifts |
-| :--- | :--- | :--- | :--- | :--- |
-| Character A | Character B | Formal → Casual | Mr. B → B | Permanent shift in Ch. 18 after becoming allies |
-| Character B | Character A | Casual | Kid → A | Formal in public court, casual in private |
-
-- **Temporary shifts** (arguments, teasing, sarcasm, disguise): Adapt naturally in the scene without overwriting the baseline.
-- **Permanent shifts** (relationship milestones): Update the baseline and log the chapter number.
-- For unmapped pairs, infer from age/rank/mood, then add to the matrix if the character will recur.
+## Legacy projects
+Split an existing `characters.md` into individual profiles before translating. Merge aliases, minor-character rows, archived entries, and relationship history into the matching profiles. Preserve the original as a backup and use the individual files for subsequent updates. Repeat imports only for missing entries.
 
 ## 3. Pruning
-Archive deceased or permanently exited characters to `lore/archive/characters-archived.md` (do not delete them, in case of flashbacks).
+Archive deceased or permanently exited characters as individual files under `lore/archive/characters/` (do not delete them, in case of flashbacks). When moving a profile, update links pointing to it and recalculate its outgoing relative links, including chapter citations.

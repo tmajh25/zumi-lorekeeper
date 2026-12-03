@@ -1,32 +1,31 @@
 ---
 name: zumi-lorekeeper
 description: >-
-  Specialized literary novel translation and lorebook management skill for translating serialized fiction into any target language naturally and accurately while building and maintaining glossaries, character profiles, pronoun/register matrices, and worldbuilding lore. Use this skill whenever the user asks to translate a novel, web novel, light novel, fanfiction, or book chapter into any language; initialize or update a series glossary, character profile, pronoun matrix, worldbuilding bible, or style guide; edit or polish a rough, MT, or QuickTranslator (QT) draft; or audit translation consistency across chapters — even if they simply paste raw fiction text and say "translate this chapter" or "dịch chương này".
+  Translate serialized fiction and standalone novel excerpts into any target language. Build or update series lorebooks, glossaries, character relationships and pronoun matrices, polish MT/QT drafts, and audit chapter consistency. Use for requests such as “dịch chương này”.
 ---
 
 # Zumi Lorekeeper — Novel Translation & Lorebook Management
 
-Translate serialized fiction into any target language while autonomously building, maintaining, and enforcing a series Lorebook (`lore/`) across chapters.
+## Translation rules
 
-## Non-Negotiable Rules (High-Risk AI Failure Modes)
-
-1. **Lorebook overrides defaults**: Obey `style-guide.md`, `glossary.md`, `characters.md`, and `worldbuilding.md` when present (treating the pronoun/register matrix in `characters.md` as a flexible baseline that adapts to emotion, sarcasm, or scene context).
-2. **Zero omissions, zero additions**: Translate every sentence and detail faithfully — never compress long descriptions or invent extra exposition. Strip only meaningless filler repetitions.
-3. **Preserve authorial voice**: Mirror the author's style and let tone shift naturally per scene (including natural humor when comedic). Lightly adapt dialogue for natural flow without distorting original intent.
-4. **Setting-aware naming & original currencies**: For names not yet in `glossary.md`, use original English/Western names for Western settings and culturally fitting renderings for Eastern settings (e.g., Sino-Vietnamese for Vietnamese, standard romanization/pinyin for English). Preserve all original currency units — both real-world and fictional/in-world — without converting or replacing them.
-5. **No em-dash / en-dash clause chaining**: Do not use `—` or `–` to connect narrative clauses or parentheticals; use commas, conjunctions, or separate sentences instead. Reserve `—` strictly for line-start dialogue markers (if configured) or abrupt mid-speech cut-offs.
-6. **Clean output by default**: When translating directly in chat, return **only the polished translation** — no preamble, sign-off, or inline translator notes. When writing to a chapter file, keep the file translation-only and report a brief save/sync status in chat instead of repeating the full chapter.
-
----
+- Read the whole scene to identify the speaker, listener, viewpoint and what each character knows at that moment. Preserve ambiguity where the source leaves a motive or referent unclear.
+- Carry over every action, detail and deliberate repetition. Keep pauses, echoes and verbal tics that convey timing or emotion. Remove accidental repetition introduced by the translation.
+- Follow the author’s shifts in tone. If the user has approved a translated passage, use a short relevant excerpt to calibrate diction, rhythm and dialogue. Without a sample, follow the source and series style guide.
+- The raw scene establishes facts and viewpoint. Lore guides wording: follow the user’s approved rendering, then the matching glossary entry. Preserve a nickname, disguise or title when the source uses it, even if the profile identifies the person. For new names follow the setting and target-language convention. Preserve amounts and currency units, including an omitted unit where the target language allows it.
+- Use each speaker’s established forms of address as a baseline. Let emotion and the relationship at that point in the scene guide the wording.
+- Use commas, conjunctions or sentence breaks for narrative clauses. Reserve dashes for configured dialogue markers or interrupted speech.
 
 ## Workflow
 
-For multi-chapter workspaces, manage `lore/` autonomously. For one-off excerpts pasted in chat, apply the rules directly without forcing file creation.
+Before drafting or delegating, check that the requested source text is available, the target language is clear, and the available context supports the translation choices the passage requires. For a tracked series, complete Step 3 first. If a missing detail would force a guess that changes the meaning or an established form of address, check the relevant source passage and lore. If it remains essential, ask one focused question and wait. Preserve deliberate ambiguity in the translation.
 
-### Step 1: Load or Initialize Lorebook
-Check workspace root and `lore/` for `style-guide.md`, `glossary.md`, `characters.md`, `worldbuilding.md`, and `recap.md`.
-- **New serialized novel**: Read `references/lorebook-operations.md` and initialize needed files from `assets/`. Confirm the **target language** if unstated, and ask only what cannot be inferred from the text.
-- **Existing project**: Read `style-guide.md` and `recap.md` in full, scan the raw chapter first, then search/grep large `glossary.md` / `characters.md` files for **only** the entities appearing in this chapter.
+For standalone excerpts, apply the translation rules, check the result, and return only the polished text. For tracked series, use the chapter workflow below. When reviewing a sample project to improve this skill, treat its chapters, translations and lore as read-only unless the user requests edits there.
+
+### Step 1: Load relevant context
+- At session start or after a handoff, load the current style guide and recap unless their current contents were supplied. Reuse them across consecutive chapters while current.
+- At each chapter opening, scan the requested source and group missing lookups by name, alias, speaker–listener pair and world. Reuse verified entries across scenes and chapters. During drafting or QA, look up the affected entry again only if evidence conflicts, context was lost, a file changed, or a new scene needs an uncovered detail. If the recap trails the translations, check the relevant chapter ending before relying on it. Distinguish translation progress from lore coverage. When chapter files exist, read the requested chapter directly. Consult the full novel or alternate editions only to resolve missing text.
+- For a new series, confirm the target language if unclear. Use the matching template in `assets/` when creating each needed file. Omit empty fields and examples.
+- Respect existing lore at the workspace root or in `lore/`. For a legacy `characters.md`, follow the migration in `references/character-profile-guide.md`.
 
 ### Step 2: Consult Specialized Guides (Only When Needed)
 
@@ -36,31 +35,24 @@ Check workspace root and `lore/` for `style-guide.md`, `glossary.md`, `character
 | Build character cards & 2-way pronoun/register matrix | `references/character-profile-guide.md` |
 | Document worldbuilding, power tiers & timeline | `references/worldbuilding-guide.md` |
 | Selective loading, auto-sync, subagent batching & context limits | `references/lorebook-operations.md` |
-| Final QA pass or Edit/Proofread Mode | `references/qa-checklist.md` |
+| Detailed proofreading or suspected error | `references/qa-checklist.md` |
 
-### Step 3: Translate & Handle Length / Context Limits
-- Pre-scan the raw chapter for new proper nouns, currencies, 2-way pronoun pairs (`A → B` and `B → A`), and register shifts before drafting.
+### Step 3: Extract and Save Chapter Lore
+- Extract only source-backed changes that affect wording or continuity: names and terms, voices, relationships, each attested direction of address, and world rules.
+- Save relevant changes to `glossary.md`, `characters/*.md`, and `worldbuilding.md` (or the relevant world file) before drafting or delegating the translation. Without file access, prepare the changes in context first. Omit scene retellings, empty register rows and routine first-seen metadata. Record an unresolved published spelling once. If a lore claim conflicts with the scene, verify its cited passage before changing the entry. Keep uncertain claims attributed to their speaker. Link relationship and register rows to the other profile and source chapter when available. If there are no changes, proceed with the existing entries. Apply new facts and permanent register shifts from the point in the chapter where the source establishes them.
+
+### Step 4: Translate & Handle Length / Context Limits
 - For long single chapters (>3,000 words for Latin scripts or >6,000 characters for CJK), translate in scene chunks without compressing.
-- For multi-chapter batches or heavy sessions, follow Section 4 of `references/lorebook-operations.md` (delegate chapters to fresh subagents when available, or flush `lore/` + `lore/recap.md` to disk after every chapter).
+- For multi-chapter batches or heavy sessions, follow Section 4 of `references/lorebook-operations.md` and complete the workflow for each chapter in reading order.
 
-### Step 4: QA Pass & Autonomous Lorebook Sync
-- Run `references/qa-checklist.md` before outputting.
-- **Standalone excerpt**: Output only the translation.
-- **Serialized workspace**: Write translation-only prose to `translated/chXXX.md`, automatically update `glossary.md`, `characters.md`, `worldbuilding.md`, and `recap.md` (≤15 lines), and reply with a brief save/sync summary (do not echo the full chapter in chat). Output a compact **Lorebook Delta** in chat only if operating without file access and the user is tracking a series.
+### Step 5: QA, Save Translation & Checkpoint
+- Check completeness, voice, names, currencies, register and formatting before output. Consult `references/qa-checklist.md` for detailed proofreading or a suspected error.
+- **Serialized workspace**: If drafting or QA uncovers missed source-backed lore, save the correction and reconcile the affected prose before delivery. Write translation-only prose to `translated/chXXX.md`, then advance `recap.md` (≤15 lines) for newly completed progress. When revisiting an older chapter, preserve the latest checkpoint and reply with a brief save/sync summary. Output a compact **Lorebook Delta** in chat only if operating without file access and the user is tracking a series.
 
 ---
 
 ## Special Modes
 
-- **Lorebook Extraction Mode**: When asked to build/update lore without translating, extract only confirmed canon entities, speech voices, 2-way pronoun pairs, and world hierarchies into `lore/`.
+- **Lorebook Extraction Mode**: When asked to build/update lore without translating, extract only confirmed canon entities, speech voices, character relationships, 2-way pronoun pairs, and world hierarchies into `lore/`.
 - **Edit / Proofread Mode**: For rough/MT/QT drafts — cross-check raw text if provided to fix mistranslations and dropped clauses; otherwise fix inverted modifiers, translationese, and Lorebook mismatches. Flag garbled lines instead of guessing plot facts.
 - **Consistency Audit Mode**: Scan translated chapters against `lore/` for name/term drift, currency errors, and pronoun breaks. Report as: `Location | Current Text | Lorebook Standard | Note`.
-
----
-
-## Bundled Templates (`assets/`)
-- `assets/style-guide-template.md`
-- `assets/glossary-template.md`
-- `assets/character-profile-template.md`
-- `assets/worldbuilding-template.md`
-- `assets/recap-template.md`

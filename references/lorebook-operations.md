@@ -8,7 +8,7 @@ Manage the novel workspace autonomously. Never offload lore bookkeeping or conte
 ├── lore/
 │   ├── style-guide.md       # Target language, voice notes, formatting rules
 │   ├── glossary.md          # Canonical terms, names, skills, currencies
-│   ├── characters.md        # Character cards & 2-way pronoun/register matrix
+│   ├── characters/          # One <slug>.md per character, including minor characters
 │   ├── worldbuilding.md     # Geography, factions, power tiers, economy (or Multiverse Hub)
 │   ├── worlds/              # Optional: per-world lore files for multi-world series
 │   ├── recap.md             # Rolling ≤15-line checkpoint (auto-updated)
@@ -20,27 +20,31 @@ Manage the novel workspace autonomously. Never offload lore bookkeeping or conte
 
 ## 2. Autonomous Selective Context Loading
 Before translating `raw/chXXX`:
-1. Read `lore/style-guide.md` and `lore/recap.md` in full.
+1. Use the current style guide and recap. Reload on a fresh session, after context loss, or when newer edits are available. A checkpoint just written in this session is already available.
 2. Scan `raw/chXXX` for every character, location, faction, skill, item, and currency.
-3. If `glossary.md` or `characters.md` exceeds ~200 lines, use search/grep to extract **only** entries and 2-way pronoun pairs for entities present in `raw/chXXX`.
+3. Group lookups for missing terms and relevant profile entries, including archived characters in flashbacks. Reuse verified entries during drafting and QA. A change of listener, alias, time or world calls for another lookup only when the applicable entry is missing or in doubt.
 4. Read only the relevant section of `lore/worldbuilding.md` (and `lore/worlds/<active-world>.md` listed in `recap.md`, if multi-world) when needed.
-5. Read the last 2–3 paragraphs of `translated/ch(XXX-1).md` for immediate scene continuity.
+5. If the opening depends on the previous scene and the recap is insufficient, read the last 2–3 paragraphs of `translated/ch(XXX-1).md` for immediate scene continuity.
 
-## 3. Per-Chapter Auto-Sync
-After translating each chapter:
-1. Write clean translation-only prose to `translated/chXXX.md`.
-2. Append new terms/currencies to `lore/glossary.md` (no duplicates).
-3. Add new recurring characters and new/shifted 2-way pronoun pairs to `lore/characters.md`.
-4. Record newly confirmed world rules/locations/tiers in `lore/worldbuilding.md`.
-5. Overwrite `lore/recap.md` (strictly ≤15 lines) with last completed chapter, current arc, active scene, and cliffhanger.
+## 3. Per-Chapter Lore and Checkpoint
+
+Before drafting a translation or handing off a chapter for translation, complete these steps from the raw chapter:
+
+1. Save new terms and original currencies to `lore/glossary.md`. Reuse canonical entries and avoid duplicates.
+2. Save each character in `lore/characters/<slug>.md`. Record confirmed ties in the affected profiles with each character’s role and the chapter or scene where the bond began or changed. Link the other character in relationship and register rows to their profile, and link chapter evidence to the raw file when available. Use paths relative to the current profile. Update their voice and their side of each pronoun pair in their own file. Record the chapter and scene for permanent shifts, and retain the earlier baseline for prior scenes.
+3. Save newly confirmed world rules, locations, and power tiers to `lore/worldbuilding.md` or the relevant world file. Apply reveals where they occur in the source.
+
+Write only files with applicable changes. If the source introduces no new lore, translate using the existing entries. Without file access, prepare the same updates in context before drafting.
+
+After QA, save clean prose to `translated/chXXX.md`. When the saved chapter advances translation progress, update `lore/recap.md` (strictly ≤15 lines) with the completed chapter, current arc, active scene, and cliffhanger. On retry, reconcile existing entries with the source and check the saved translation before advancing a stale checkpoint. Preserve later scene state when revisiting earlier work. Record any gap in lore coverage when it differs from translation progress.
 
 ## 4. Context Limits, Batching & Maintenance
-Treat `lore/` on disk as the sole source of truth — never rely on chat memory.
-- **Multi-chapter batches**: If subagents are available, run chapters with fresh subagent contexts (pass only the relevant `lore/` slice + `raw/chXXX`, write `translated/chXXX.md`, return Lorebook Delta, and merge into `lore/` sequentially). Without subagents, flush `lore/` + `lore/recap.md` to disk after **every** chapter.
+Use saved lore for continuity across sessions. Verify disputed facts against the raw scene and apply current user-approved terminology.
+- **Multi-chapter batches**: Process chapters in reading order. If using subagents, the coordinating agent saves the chapter's Lorebook changes first, then hands off the updated lore slice and `raw/chXXX` to a fresh translation subagent. Apply any source-backed corrections before saving the final translation. Finish the chapter and advance its checkpoint before starting the next chapter.
 - **Long single chapters (>3,000 words for Latin scripts or >6,000 characters for CJK)**: Translate in coherent scene chunks and append cleanly without summarizing.
 - **Heavy session context**: Finish the current chapter completely, flush all `lore/` updates + `recap.md` to disk, stop at the chapter boundary, and report the exact last completed chapter (`chXXX`) for seamless resumption.
-- **Periodic pruning (every ~20–30 chapters or on world transition)**: Archive exited minor characters (or finished-world locals in multi-world series) to `lore/archive/characters-archived.md`, deduplicate `glossary.md`, and keep `recap.md` ≤15 lines.
+- **Periodic pruning (every ~20–30 chapters or on world transition)**: Archive exited minor characters (or finished-world locals in multi-world series) as individual files under `lore/archive/characters/`, deduplicate `glossary.md`, and keep `recap.md` ≤15 lines.
 
 ## 5. Retcons & Drift
-- **Author retcon / late reveal**: Log the reveal and chapter in `characters.md`; do not retroactively alter earlier chapters unless requested.
+- **Author retcon / late reveal**: Log the reveal and chapter in the affected character’s profile; do not retroactively alter earlier chapters unless requested.
 - **Translation drift**: Lock one canonical term in `glossary.md`, then run Consistency Audit Mode across affected `translated/` files.

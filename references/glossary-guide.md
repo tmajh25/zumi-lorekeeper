@@ -13,16 +13,10 @@ Record only entities that must stay locked across chapters:
 1. **Setting & target language** (unless `style-guide.md` overrides):
    - **Western / Sci-Fi settings**: Use original English/Western names (*Arthur, Elysium, Guild*), even if raw text is in Chinese, katakana, or Hangul.
    - **Eastern / Xianxia / Wuxia / Murim settings**: Use culturally fitting renderings for the target language (e.g., Sino-Vietnamese for Vietnamese; standard pinyin/romanization for English).
-2. **Strictly one canonical term**: Never split a term into two variants across chapters. Log in-story nicknames or alternate names in **Aliases / Variants** instead of creating duplicate rows. For multi-world series, tag world-specific terms in **Usage Note** (e.g., `[World 1]` vs. `[Global]`) so terms from different worlds do not collide.
-3. **Never convert currencies**: Lock the exact unit name in `glossary.md` and preserve it verbatim.
-4. **Deliberate revisions only**: If an already-published canonical term must change, log it in the Change Log and run Consistency Audit Mode on prior chapters.
+2. **One rendering per term and sense**: Match the original and any aliases before adding an entry. Record each nickname with its own rendering in the aliases or notes field. Use the existing schema in older glossaries. Qualify distinct meanings, namesakes or world-specific uses so lookup returns the right entry.
+3. **Never convert currencies**: Use the established target-language rendering of the original unit and preserve the amount. Keep an omitted unit implicit when the wording allows.
+4. **Deliberate revisions only**: If an already-published canonical term must change, add a dated or chapter-specific revision note and run Consistency Audit Mode on prior chapters.
 
-## 3. Entry Schema
-
-| Original Term | Canonical Translation | Category | Aliases / Variants | Usage Note | First Seen |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `Raw term` | `Canonical term` | Character / Skill / Item / Location / Currency / Term | Alias if any | 1-line rule | Ch. 1 |
-
-## 4. Per-Chapter Extraction
+## 3. Per-Chapter Extraction
 1. Scan the raw chapter for proper nouns, bracketed system terms, titles, and currencies.
 2. Match against `glossary.md`: reuse existing canonical terms, merge aliases into existing rows, and append only genuinely new entries.
