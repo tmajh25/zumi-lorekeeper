@@ -19,4 +19,5 @@ Record only entities that must stay locked across chapters:
 
 ## 3. Per-Chapter Extraction
 1. Scan the raw chapter for proper nouns, bracketed system terms, titles, and currencies.
-2. Match against `glossary.md`: reuse existing canonical terms, merge aliases into existing rows, and append only genuinely new entries.
+2. For character rows, link the canonical rendering to the actual profile relative to the glossary, e.g. `江勤 | [Giang Cần](characters/giang-can.md) | 老江 → Lão Giang`. Add links when creating or touching a row. Preserve existing columns and verify the target, including archived profiles.
+3. Match against `glossary.md`: reuse existing canonical terms, merge aliases into existing rows, and append only genuinely new entries.

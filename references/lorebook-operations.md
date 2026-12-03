@@ -26,6 +26,8 @@ Before translating `raw/chXXX`:
 4. Read only the relevant section of `lore/worldbuilding.md` (and `lore/worlds/<active-world>.md` listed in `recap.md`, if multi-world) when needed.
 5. If the opening depends on the previous scene and the recap is insufficient, read the last 2–3 paragraphs of `translated/ch(XXX-1).md` for immediate scene continuity.
 
+For a missing profile link or glossary miss, batch-search the unresolved spellings and any known canonical names across the character profiles, including the archive or legacy file. Use workspace search or fixed-string search restricted to those paths. Confirm identity in the heading or aliases: another character’s relationship row may mention the same name. Resolve namesakes using the role, world and scene. Read the relevant voice notes or speaker-to-listener rows from the confirmed profiles together. For missing world terms, search the hub and the relevant world file. Check source context before adding a new entry.
+
 ## 3. Per-Chapter Lore and Checkpoint
 
 Before drafting a translation or handing off a chapter for translation, complete these steps from the raw chapter:
