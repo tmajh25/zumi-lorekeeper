@@ -13,7 +13,7 @@ For translation, the agent uses the skill instructions and the chapter’s relev
 ### Key Features
 
 - **Autonomous Lorebook System**:
-  - `style-guide.md`: Locks target language, tone, POV, and dialogue formatting per series.
+  - `style-guide.md`: Records the target language and series-specific translation choices.
   - `glossary.md`: Standardizes proper nouns (setting-aware: Western → English/Western names, Eastern → culturally fitting renderings), skills, items, and preserves original currency units (both real-world and fictional).
   - `characters/<slug>.md`: One file per character tracks their voice, relationships, and a 2-way pronoun/register matrix (`A → B` and `B → A`) with chapter milestones for relationship shifts.
   - `worldbuilding.md`: Records geography, factions, power tiers, economy, and confirmed timeline.
@@ -110,7 +110,7 @@ Khi dịch, agent dùng hướng dẫn của skill và phần lore liên quan đ
 ### Tính năng chính
 
 - **Hệ thống Lorebook tự động**:
-  - `style-guide.md`: Khóa ngôn ngữ đích, văn phong, ngôi kể và định dạng thoại riêng cho từng bộ truyện.
+  - `style-guide.md`: Ghi ngôn ngữ đích và các lựa chọn dịch riêng của bộ truyện.
   - `glossary.md`: Chuẩn hóa tên riêng theo bối cảnh (phương Tây → tiếng Anh/gốc Tây, phương Đông → Hán-Việt hoặc chuẩn ngôn ngữ đích), kỹ năng, vật phẩm và giữ nguyên đơn vị tiền tệ gốc (cả tiền thật lẫn tiền hư cấu).
   - `characters/<slug>.md`: Mỗi nhân vật có một file riêng lưu giọng nói, các mối quan hệ và bảng xưng hô 2 chiều (`A → B` và `B → A`) kèm mốc chương thay đổi quan hệ.
   - `worldbuilding.md`: Ghi chép địa lý, thế lực, thứ bậc cảnh giới/sức mạnh, kinh tế và dòng thời gian đã xác nhận.

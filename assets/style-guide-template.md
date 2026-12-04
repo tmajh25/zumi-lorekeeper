@@ -1,7 +1,5 @@
 # Style guide — [Series]
 - Target language: [Language]
-- Narration: [POV, narrator self-reference, distinctive voice if relevant]
 - Approved voice sample (optional): [Passage reference and one trait to preserve]
 - Naming and honorifics: [Series-specific conventions]
-- Formatting: [Dialogue, thoughts, system messages or scene breaks as applicable]
 - Overrides: [User preferences or established exceptions]
