@@ -2,4 +2,5 @@
 - Target language: [Language]
 - Approved voice sample (optional): [Passage reference and one trait to preserve]
 - Naming and honorifics: [Series-specific conventions]
+- Narration pronouns (optional): [Default 3rd-person pronouns for main characters and POV shifts]
 - Overrides: [User preferences or established exceptions]

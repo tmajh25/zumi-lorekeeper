@@ -83,13 +83,14 @@ Just place your raw chapters in `raw/` — the Agent initializes and maintains t
 my-novel/
 ├── lore/
 │   ├── style-guide.md
+│   ├── recap.md
 │   ├── glossary.md
 │   ├── characters/
-│   │   └── <slug>.md
+│   │   ├── _minor.md       # One-off / minor NPCs
+│   │   └── <slug>.md       # Recurring characters only
 │   ├── worldbuilding.md
-│   ├── recap.md
 │   └── archive/
-├── raw/            # ch001.txt, ch002.txt...
+├── raw/            # Or existing chapters/ folder
 └── translated/     # ch001.md, ch002.md...
 ```
 

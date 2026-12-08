@@ -6,23 +6,25 @@ Manage the novel workspace autonomously. Never offload lore bookkeeping or conte
 ```text
 <novel-slug>/
 ├── lore/
-│   ├── style-guide.md       # Target language, voice notes, formatting rules
-│   ├── glossary.md          # Canonical terms, names, skills, currencies
-│   ├── characters/          # One <slug>.md per character, including minor characters
-│   ├── worldbuilding.md     # Geography, factions, power tiers, economy (or Multiverse Hub)
-│   ├── worlds/              # Optional: per-world lore files for multi-world series
-│   ├── recap.md             # Rolling ≤15-line checkpoint (auto-updated)
-│   └── archive/             # Exited characters & resolved-arc lore
-├── raw/                     # ch001.txt, ch002.txt...
-└── translated/              # ch001.md, ch002.md...
+│   ├── style-guide.md          # Target language, voice notes, narration pronouns, formatting
+│   ├── recap.md                # Rolling ≤15-line checkpoint (progress, active world & active characters)
+│   ├── glossary.md             # 3-section canonical table: Characters / Places & Factions / Terms & Currencies
+│   ├── characters/
+│   │   ├── _minor.md           # Single compact table for one-off / minor NPCs (promote when recurring)
+│   │   └── <slug>.md           # Recurring / plot-relevant characters only
+│   ├── worldbuilding.md        # Geography, factions, power tiers, economy (or Multiverse Hub)
+│   ├── worlds/                 # Optional: per-world lore files for multi-world series
+│   └── archive/                # Exited characters & resolved-arc lore
+├── raw/                        # Or keep existing `chapters/` folder as-is
+└── translated/                 # Zero-padded filenames: ch001.md..ch999.md (or ch0001.md for 1000+ ch.)
 ```
-*(Respect existing root-level lore files if the project already uses them.)*
+*(Respect existing root-level lore files or an existing `chapters/` raw folder without renaming.)*
 
 ## 2. Autonomous Selective Context Loading
 Before translating `raw/chXXX`:
 1. Use the current style guide and recap. Reload on a fresh session, after context loss, or when newer edits are available. A checkpoint just written in this session is already available.
-2. Scan `raw/chXXX` for every character, location, faction, skill, item, and currency.
-3. Group lookups for missing terms and relevant profile entries, including archived characters in flashbacks. Reuse verified entries during drafting and QA. A change of listener, alias, time or world calls for another lookup only when the applicable entry is missing or in doubt.
+2. Scan `raw/chXXX` for every character, location, faction, skill, item, and currency. Open profiles listed under `Active characters` in `recap.md` directly when they appear in the scene.
+3. Group lookups for missing terms and relevant profile entries (checking `lore/characters/_minor.md`, `<slug>.md`, and `lore/archive/characters/` for flashbacks). Reuse verified entries during drafting and QA. A change of listener, alias, time or world calls for another lookup only when the applicable entry is missing or in doubt.
 4. Read only the relevant section of `lore/worldbuilding.md` (and `lore/worlds/<active-world>.md` listed in `recap.md`, if multi-world) when needed.
 5. If the opening depends on the previous scene and the recap is insufficient, read the last 2–3 paragraphs of `translated/ch(XXX-1).md` for immediate scene continuity.
 
@@ -33,12 +35,12 @@ For a missing profile link or glossary miss, batch-search the unresolved spellin
 Before drafting a translation or handing off a chapter for translation, complete these steps from the raw chapter:
 
 1. Save new terms and original currencies to `lore/glossary.md`. Reuse canonical entries and avoid duplicates.
-2. Save each character in `lore/characters/<slug>.md`. Record confirmed ties in the affected profiles with each character’s role and the chapter or scene where the bond began or changed. Link the other character in relationship and register rows to their profile, and link chapter evidence to the raw file when available. Use paths relative to the current profile. Update their voice and their side of each pronoun pair in their own file. Record the chapter and scene for permanent shifts, and retain the earlier baseline for prior scenes.
+2. Save recurring characters (≥2 chapters or multi-party ties) in `lore/characters/<slug>.md`, and put one-off/minor NPCs in `lore/characters/_minor.md` (promote to `<slug>.md` if they recur). Link other characters in relationship and register rows via relative profile paths. Cite chapters concisely as `Ch. XXX` (avoid long URL-encoded non-ASCII file paths). Update each character's voice and their side of each pronoun pair in their own file; record permanent shifts with the chapter label while retaining the earlier baseline.
 3. Save newly confirmed world rules, locations, and power tiers to `lore/worldbuilding.md` or the relevant world file. Apply reveals where they occur in the source.
 
 Write only files with applicable changes. If the source introduces no new lore, translate using the existing entries. Without file access, prepare the same updates in context before drafting.
 
-After QA, save clean prose to `translated/chXXX.md`. When the saved chapter advances translation progress, update `lore/recap.md` (strictly ≤15 lines) with the completed chapter, current arc, active scene, and cliffhanger. On retry, reconcile existing entries with the source and check the saved translation before advancing a stale checkpoint. Preserve later scene state when revisiting earlier work. Record any gap in lore coverage when it differs from translation progress.
+After QA, save clean prose to `translated/chXXX.md`. When the saved chapter advances translation progress, update `lore/recap.md` (strictly ≤15 lines) with last translated chapter, last lore-synced chapter, current arc, active world (if multi-world), links to `Active characters` currently in scene, and cliffhanger. On retry, reconcile existing entries with the source and check the saved translation before advancing a stale checkpoint. Preserve later scene state when revisiting earlier work.
 
 ## 4. Context Limits, Batching & Maintenance
 Use saved lore for continuity across sessions. Verify disputed facts against the raw scene and apply current user-approved terminology.
