@@ -14,4 +14,5 @@ Check only high-risk AI translation failure modes before delivering output:
 - **Zero drift**: Check each rendering against the approved entry for this identity, alias and world. Preserve the name or title available to the viewpoint character at this scene.
 - **Original currencies preserved**: Keep both real-world and fictional/in-world currencies exact — never convert or substitute.
 - **Pronoun & register coherence**: Use each speaker’s file in `characters/` as the default baseline (`A → B` and `B → A`) to catch accidental drift, while allowing natural shifts driven by emotion, sarcasm, conflict, or public/private context.
+- **No editorialized pejorative pronouns**: Keep third-person narration pronouns neutral when the source pronoun is neutral — do not downgrade `她`/`他` into judgmental pronouns (e.g., `cô ta`, `hắn ta`, `gã`) unless the source wording is explicitly hostile or contemptuous.
 - **Completeness**: Confirm no sentence, beat, or detail was skipped, compressed, or invented.

@@ -4,4 +4,3 @@
 - Current arc and scene: [Where, when, who is present]
 - Active characters: [Links to `characters/<slug>.md` currently in scene]
 - Active world: [World file, for multi-world series]
-- Next chapter needs: [Unresolved action, reveal or change relevant to the next scene]

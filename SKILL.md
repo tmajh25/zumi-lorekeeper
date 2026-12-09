@@ -12,7 +12,7 @@ description: >-
 - Carry over every action, detail and deliberate repetition. Keep pauses, echoes and verbal tics that convey timing or emotion. Remove accidental repetition introduced by the translation.
 - Follow the author’s shifts in tone. If the user has approved a translated passage, use a short relevant excerpt to calibrate diction, rhythm and dialogue. Without a sample, follow the source and series style guide.
 - The raw scene establishes facts and viewpoint. Lore guides wording: follow the user’s approved rendering, then the matching glossary entry. Preserve a nickname, disguise or title when the source uses it, even if the profile identifies the person. For new names follow the setting and target-language convention. Preserve amounts and currency units, including an omitted unit where the target language allows it.
-- Use each speaker’s established forms of address as a baseline. Let emotion and the relationship at that point in the scene guide the wording.
+- Use each speaker’s established forms of address as a baseline. Let emotion and the relationship at that point in the scene guide the wording. Keep third-person narration pronouns neutral per the style guide unless the source itself uses a hostile or derogatory term — never editorialize a character’s POV with pejorative pronouns (e.g., turning neutral `她`/`他` into `cô ta`/`hắn ta`).
 - Use commas, conjunctions or sentence breaks for narrative clauses. Reserve dashes for configured dialogue markers or interrupted speech.
 
 ## Workflow
